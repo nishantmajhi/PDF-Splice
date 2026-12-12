@@ -1,0 +1,1273 @@
+:root {
+  /* Accent: the Vue logo's green. 400 is the logo colour itself, for fills,
+     borders and the spinner; 600 is for text and for buttons with white
+     text on them (4.9:1 on white, WCAG AA); 700 is its hover. */
+  --accent-50: #ecf8f3;
+  --accent-100: #d0f0e2;
+  --accent-300: #8fd6b6;
+  --accent-400: #42b883;
+  --accent-600: #2a7f5b;
+  --accent-700: #24704f;
+  --accent: var(--accent-600);
+  --ink: #1e2230;
+  --muted: #6b7280;
+  --muted2: #8a93a3;
+  --muted3: #9ca3af;
+  --border: #e2e5ea;
+  --border2: #d7dbe3;
+  --bg: #f9fafb;
+  /* Danger: red, for removing and excluding (the bins, the remove crosses,
+     the Excluded tag) and the warning that goes with them, and for the
+     full-size preview's close button, which the author wanted kept red. */
+  --danger-400: #f87171;
+  --danger-600: #dc2626;
+  --danger-700: #b91c1c;
+  /* Page thumbnail size, shared by every page of the app. */
+  --thumb-w: 172px;
+  --thumb-h: 236px;
+  --paper-shadow: 0 1px 2px rgba(20, 24, 33, 0.08), 0 6px 16px -6px rgba(20, 24, 33, 0.22);
+  --paper-shadow-hover: 0 2px 4px rgba(20, 24, 33, 0.08), 0 14px 28px -10px rgba(20, 24, 33, 0.32);
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+}
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.page {
+  padding: 32px;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Nav bar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -32px -32px 20px -32px;
+  padding: 16px 32px;
+  background: var(--accent-50);
+  border-bottom: 1px solid var(--accent-100);
+  box-shadow: 0 2px 8px rgba(20, 24, 33, 0.18);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.nav-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.nav-link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.nav-link.active {
+  color: var(--accent-600);
+  border-color: var(--accent-400);
+}
+
+/* Page grid */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 16px;
+  padding-top: 12px;
+  padding-bottom: 112px;
+  align-items: flex-start;
+}
+
+/* Page thumbnail */
+.page-card {
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  flex-shrink: 0;
+  border-radius: 0;
+  border: 1px solid #e6e8ec;
+  background: #fff;
+  box-shadow: var(--paper-shadow);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.page-card:hover,
+.page-card:focus-visible {
+  border-color: var(--border2);
+  box-shadow: var(--paper-shadow-hover);
+  outline: none;
+}
+.page-card canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.page-card .skeleton {
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+}
+.line {
+  height: 6px;
+  border-radius: 999px;
+  background: #e4e7ec;
+  margin-top: 6px;
+}
+.line.light {
+  background: #edeff2;
+}
+.page-num {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: "Inter", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #9ca5b3;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+  padding-top: 10px;
+}
+
+/* Collapsed splice point */
+.gap-collapsed {
+  width: 40px;
+  height: var(--thumb-h);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.gap-line {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  border-left: 1px dashed var(--border2);
+  transition: border-color 0.15s;
+}
+.gap-collapsed:hover .gap-line {
+  border-color: var(--accent-300);
+}
+.gap-plus {
+  position: relative;
+  z-index: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--border2);
+  color: var(--muted3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.15s;
+}
+.gap-collapsed:hover .gap-plus {
+  opacity: 1;
+  border-color: var(--accent-400);
+  color: var(--accent-600);
+  box-shadow: 0 0 0 4px rgba(66, 184, 131, 0.15);
+  transform: scale(1.1);
+}
+.gap-plus-active {
+  opacity: 1 !important;
+  background: var(--accent-600) !important;
+  border-color: var(--accent-600) !important;
+  color: #fff !important;
+  transform: rotate(45deg) scale(1.1);
+}
+.gap-scissor.gap-plus-active {
+  transform: scale(1.1);
+}
+
+/* Empty dropzone (active) */
+.gap-drop {
+  width: calc(var(--thumb-w) + 16px);
+  height: var(--thumb-h);
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 2px dashed var(--border2);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 8px;
+  position: relative;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.gap-drop.dragover {
+  border-color: var(--accent);
+  background: rgba(66, 184, 131, 0.06);
+}
+.gap-drop-stacked {
+  border-color: rgba(66, 184, 131, 0.45);
+}
+.icon-btn {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--danger-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff);
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  color: var(--danger-700);
+  transform: scale(1.12);
+  outline: none;
+}
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.3;
+  margin: 0;
+}
+.subhint {
+  font-size: 9px;
+  color: #a0a8b4;
+  margin: 2px 0 0;
+}
+.browse-link {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+/* Filled splice point — one box per queued insert, reusing the exact same
+   .gap-drop box (size, padding, dashed border, background) so a queued
+   file and an empty dropzone are the same container. The only visual
+   difference is the border color (red instead of grey) to signal that a
+   file is queued here, and the filename is shown in plain black text. */
+.gap-drop-filled {
+  cursor: pointer;
+  padding: 0;
+  border-style: solid;
+  border-color: var(--accent);
+}
+.gap-drop-filled:hover,
+.gap-drop-filled:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+.gap-drop-filled .page-card {
+  width: 100%;
+  height: 100%;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.gap-drop-filled {
+  cursor: grab;
+}
+/* The dragged file's placeholder: an empty dashed slot where it would land. */
+.gap-drop-filled.dragging {
+  border-style: dashed;
+  background: var(--accent-50);
+  cursor: grabbing;
+}
+.gap-drop-filled.dragging > * {
+  opacity: 0.3;
+}
+.gap-drop-filled.drop-target {
+  outline: 2px solid var(--accent-600);
+  outline-offset: 2px;
+}
+.grip-handle {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.file-icon {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.file-name {
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: center;
+  font-weight: 500;
+  color: var(--ink);
+  word-break: break-all;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Remove Pages selection state */
+.remove-slot {
+  position: relative;
+}
+.remove-slot.marked .page-card {
+  opacity: 0.35;
+  border-color: var(--danger-400);
+}
+.remove-badge-btn {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--danger-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff);
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+.remove-badge-btn:hover {
+  color: var(--danger-700);
+  transform: scale(1.12);
+}
+.remove-badge-btn.active {
+  color: var(--danger-600);
+}
+.remove-tag {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: "Inter", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: var(--danger-600);
+  border-radius: 4px;
+  padding: 2px 5px;
+  white-space: nowrap;
+}
+
+/* Floating document dock */
+.dock {
+  position: fixed;
+  bottom: 24px;
+  left: 5%;
+  width: 90%;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px -10px rgba(20, 24, 33, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  z-index: 20;
+  transition: border-radius 0.24s;
+}
+.dock-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.dock-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #f5f6f8;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dock-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  margin: 0;
+}
+.dock-meta {
+  font-family: "Inter", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--muted2);
+  margin: 2px 0 0;
+}
+.export-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: inherit;
+  transition: filter 0.15s;
+}
+.export-btn:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+.export-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Upload empty state (no PDF loaded yet) */
+/* Fills whatever height is left under the nav bar, so the empty state is
+   centred without making the page taller than the window. */
+.upload-shell {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.upload-card {
+  width: 100%;
+  max-width: 420px;
+  border: 2px dashed var(--border2);
+  border-radius: 12px;
+  background: #fff;
+  padding: 48px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.upload-card.dragover {
+  border-color: var(--accent);
+  background: rgba(66, 184, 131, 0.06);
+}
+.upload-card h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  margin: 12px 0 4px;
+}
+.upload-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+
+/* Extract-images scan progress: spinner + real progress bar instead of a
+   static "scanning N pages" line with no sense of how far along it is. */
+.scan-card {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(20, 24, 33, 0.06);
+}
+.scan-card h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  margin: 16px 0 20px;
+}
+.spinner {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent-400);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent-400);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+.progress-label {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: "Inter", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Merge tool: draggable thumbnail grid cards */
+.merge-card {
+  width: var(--thumb-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: grab;
+}
+.merge-card .page-card {
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    opacity 0.15s;
+}
+.merge-card:hover .page-card {
+  box-shadow: var(--paper-shadow-hover);
+}
+.merge-card.dragging {
+  cursor: grabbing;
+}
+.merge-card.dragging .page-card {
+  opacity: 0.4;
+  transform: scale(0.96);
+}
+.merge-card .icon-btn {
+  width: 22px;
+  height: 22px;
+  opacity: 0.85;
+}
+.merge-card:hover .icon-btn,
+.merge-card .icon-btn:hover {
+  opacity: 1;
+}
+.merge-card-name {
+  font-size: 12px;
+  font-weight: 500;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 2px;
+}
+.merge-add-card {
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 2px dashed var(--border2);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted3);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    background 0.15s;
+}
+.merge-add-card:hover {
+  border-color: var(--accent-400);
+  color: var(--accent-600);
+  background: rgba(66, 184, 131, 0.04);
+}
+
+/* Convert-to-PDF instructional modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 24, 33, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+.modal-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px -10px rgba(20, 24, 33, 0.35);
+  padding: 24px;
+  position: relative;
+}
+.modal-card h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  margin: 12px 0 8px;
+}
+.modal-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+.modal-steps {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.modal-steps b {
+  font-family: "Inter", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.modal-btn-secondary {
+  flex: 1;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border2);
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+.modal-btn-primary {
+  flex: 1;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: filter 0.15s;
+}
+.modal-btn-primary:hover {
+  filter: brightness(0.95);
+}
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border2);
+  background: #fff;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(20, 24, 33, 0.12);
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.modal-close:hover {
+  color: var(--accent-600);
+  border-color: var(--accent-300);
+  box-shadow: 0 2px 6px rgba(66, 184, 131, 0.25);
+}
+
+/* PDF insert preview dialog: same page-grid look used on the Splice /
+   Split / Merge pages, just inside a wider modal card. Sized so 5 of the
+   128px page-cards tile edge-to-edge with the same 16px gutter used
+   elsewhere, leaving no dead space to the right of the grid. */
+.modal-card-wide {
+  width: 752px;
+  max-width: 92vw;
+  max-height: 84vh;
+  overflow-y: auto;
+}
+.modal-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.modal-preview-header h3 {
+  font-size: 15px;
+  word-break: break-all;
+}
+.modal-preview-header p {
+  font-size: 12px;
+}
+.modal-preview-grid {
+  --thumb-w: 128px;
+  --thumb-h: 176px;
+  display: grid;
+  grid-template-columns: repeat(5, var(--thumb-w));
+  justify-content: center;
+  gap: 24px 16px;
+  padding-top: 16px;
+}
+
+/* Full-size page/image viewer, opened by clicking any thumbnail. */
+.page-viewer-card {
+  width: 100%;
+  max-width: 900px;
+  margin: auto 0;
+  position: static;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.page-viewer-canvas-wrap {
+  width: 100%;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.page-viewer-canvas-wrap canvas,
+.page-viewer-canvas-wrap img {
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 24px 60px -12px rgba(0, 0, 0, 0.6);
+}
+/* The preview shows the page at a readable width and scrolls; the close
+   button and page arrows stay pinned on screen. */
+.viewer-overlay {
+  background: rgba(12, 14, 20, 0.96);
+  overflow-y: auto;
+  align-items: flex-start;
+  padding: 32px 16px 96px;
+}
+.viewer-overlay .page-viewer-canvas-wrap img {
+  max-height: 84vh;
+}
+.viewer-overlay .spinner {
+  border-color: rgba(255, 255, 255, 0.2);
+  border-top-color: #fff;
+}
+.viewer-overlay .modal-close {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--danger-600);
+  color: #fff;
+  box-shadow: none;
+}
+.viewer-overlay .modal-close:hover {
+  background: var(--danger-700);
+  color: #fff;
+  border: none;
+  box-shadow: none;
+}
+.page-viewer-nav {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px;
+  border-radius: 12px;
+  background: rgba(12, 14, 20, 0.85);
+}
+.page-viewer-count {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: "Inter", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  min-width: 72px;
+  text-align: center;
+}
+.page-viewer-btn {
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.page-viewer-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24);
+}
+.page-viewer-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Split: Cuts / Ranges modes */
+.dock-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+/* Segmented control: both options are the same 30px-tall pill inside a
+   3px-padded track, so the selected one never looks taller or offset. */
+.mode-switch {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 3px;
+  background: #f1f2f5;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.mode-switch button {
+  height: 30px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+.mode-switch button:hover:not(.on) {
+  color: var(--ink);
+}
+.mode-switch button.on {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+
+.grid-ranges {
+  /* No cut buttons between pages here, so pages sit 16px apart, as on the
+     other pages. */
+  gap: 24px 16px;
+}
+/* Same solid 2px red line as an inserted file on Splice. The extra 1px is
+   drawn as a ring outside the 1px border so the page doesn't shift. */
+.remove-slot.in-selected-range .page-card {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    var(--paper-shadow);
+}
+
+/* Ranges strip: rises out of the dock's top edge, the way a search bar's
+   suggestions drop out of its bottom edge. It lives inside the dock, spans
+   its full width (the -1px insets line its border up with the dock's) and
+   sits flush on it: square corners where the two meet, a darker shade to
+   tell it apart, and a single 1px line between them (the dock's border).
+   The page grid keeps the full width and gets extra bottom padding so its
+   last row can scroll clear of the dock and strip. */
+.split-layout.with-panel .grid {
+  padding-bottom: 220px;
+}
+.dock.has-strip {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+/* Switching modes slides the strip up out of the dock (or back down into
+   it). It moves down by its own height while being clipped at its own
+   bottom edge, which is the dock's top edge, so it never shows below the
+   dock's top line: it looks like it comes out from behind the dock. */
+.strip-enter-active,
+.strip-leave-active {
+  transition:
+    transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+    clip-path 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.strip-enter-from,
+.strip-leave-to {
+  transform: translateY(100%);
+  clip-path: inset(0 0 100% 0);
+}
+.strip-enter-to,
+.strip-leave-from {
+  transform: translateY(0);
+  clip-path: inset(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip-enter-active,
+  .strip-leave-active {
+    transition: none;
+  }
+}
+.ranges-panel {
+  /* Every card and the Add button share this height, so the strip looks
+     the same whether or not the cards overflow and show a scrollbar. 32px
+     matches the dock's Export button. */
+  --range-card-h: 32px;
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: 100%;
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: #f1f3f6;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -12px 28px -14px rgba(20, 24, 33, 0.22);
+}
+.range-list {
+  list-style: none;
+  /* Pushes the list (and the Add button after it) to the right edge, so
+     ranges line up from the right and new ones push older ones left.
+     margin-left: auto rather than justify-content: flex-end, which would
+     make overflowing ranges unreachable on the left. */
+  margin: 0 0 0 auto;
+  padding: 0;
+  display: flex;
+  overflow-x: auto;
+  min-width: 0;
+  flex: 0 1 auto;
+  scrollbar-width: thin;
+}
+.ranges-footer {
+  flex-shrink: 0;
+  display: flex;
+  /* Same dashed divider as between ranges. */
+  border-left: 1px dashed #bfc5cf;
+  padding-left: 14px;
+}
+.range-card {
+  flex-shrink: 0;
+  height: var(--range-card-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 14px;
+  cursor: pointer;
+}
+.range-card:first-child {
+  padding-left: 0;
+}
+/* Ranges are told apart by a dashed line between them, not by boxes. */
+.range-card + .range-card {
+  border-left: 1px dashed #bfc5cf;
+}
+/* Adding a range: the others slide left and the new one fades in. (A
+   fade only: sliding it in too would briefly overflow the list and flash
+   its scrollbar.) */
+.range-move {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.range-enter-active {
+  transition: opacity 0.22s;
+}
+.range-enter-from {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .range-move,
+  .range-enter-active {
+    transition: none;
+  }
+}
+.range-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted3);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+.range-remove.is-hidden {
+  visibility: hidden;
+}
+.range-remove:hover,
+.range-remove:focus-visible {
+  color: var(--danger-600);
+  transform: scale(1.12);
+  outline: none;
+}
+.range-fields {
+  display: flex;
+  gap: 6px;
+}
+.range-field {
+  flex: none;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  cursor: text;
+}
+.range-field:focus-within {
+  border-color: var(--accent-400);
+  box-shadow: 0 0 0 3px var(--accent-100);
+}
+.range-field span {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 0 8px;
+  white-space: nowrap;
+  border-right: 1px solid var(--border);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  background: #f9fafb;
+}
+.range-field input {
+  /* Three digits, plus the padding and the room Chrome keeps for the
+     number spinner. */
+  width: calc(3ch + 34px);
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: right;
+  padding: 6px;
+  background: transparent;
+  color: var(--ink);
+}
+.range-summary {
+  min-width: 0;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Inter", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--muted2);
+}
+.range-summary.empty {
+  color: var(--danger-600);
+}
+.range-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  /* Same height, side padding and corners as the Export button. */
+  height: var(--range-card-h);
+  padding: 0 16px;
+  white-space: nowrap;
+  border: 1px dashed var(--border2);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+}
+.range-add:hover:not(:disabled) {
+  border-color: var(--accent-400);
+  color: var(--accent-600);
+  background: var(--accent-50);
+}
+.range-add:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --thumb-w: 128px;
+    --thumb-h: 176px;
+  }
+  /* The dock wraps onto two lines here, so it's taller. */
+  .split-layout.with-panel .grid {
+    padding-bottom: 270px;
+  }
+  .dock:has(.dock-right) {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .dock-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Ranges mode: pages outside every range are not exported */
+.remove-slot.outside .page-card {
+  opacity: 0.4;
+  border-style: dashed;
+  border-color: var(--muted3);
+}
+.remove-tag.outside-tag {
+  background: var(--muted);
+}
+
+/* Scrollbars: thin and tinted to match the app, with a light version on the
+   dark preview backdrop. */
+html {
+  scrollbar-color: #c9ced6 transparent;
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9ced6;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-400);
+  background-clip: padding-box;
+}
+.viewer-overlay {
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+  scrollbar-width: thin;
+}
+.viewer-overlay::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+  background-clip: padding-box;
+}
+.viewer-overlay::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-400);
+  background-clip: padding-box;
+}
+
+/* Extract Images: same card as a page thumbnail, with the whole image
+   centred inside it (not cropped) and its size where a page number goes. */
+.image-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
